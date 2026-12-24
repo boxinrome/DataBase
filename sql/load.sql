@@ -1,5 +1,5 @@
--- ISD stores the selected values in tenths of their physical units.
--- Keep quality codes that pass checks (including source-supplied codes).
+-- В архиве ISD выбранные величины хранятся в десятых долях единиц измерения.
+-- Учитываем коды качества, прошедшие проверку, в том числе коды из источника данных.
 CREATE TEMP MACRO measurement(value_text, flag, missing) AS (
     CASE WHEN flag IN ('0', '1', '4', '5', '9')
          THEN NULLIF(try_cast(value_text AS INTEGER), missing) / 10.0 END
@@ -35,7 +35,7 @@ QUALIFY row_number() OVER (
     ORDER BY observed_at DESC, station_name, latitude, longitude, elevation_m
 ) = 1;
 
--- Preserve one entire report at each instant. Prefer more usable fields.
+-- Для каждого момента времени сохраняем один отчёт целиком. Выбираем отчёт с наибольшим числом пригодных значений.
 INSERT INTO observations
 SELECT station_id, observed_at, report_type,
        temperature_c, dew_point_c, sea_level_pressure_hpa, wind_speed_ms
